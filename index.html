@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>הורד את Mabat v1.7.1 — הדפדפן העברי החכם והמהיר ל-Windows</title>
+    <link rel="icon" type="image/png" href="./assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #070d19;
+        --bg-elevated: rgba(15, 25, 45, 0.78);
+        --bg-soft: rgba(255, 255, 255, 0.035);
+        --border: rgba(56, 189, 248, 0.22);
+        --border-subtle: rgba(255, 255, 255, 0.08);
+        --accent: #2dd4bf;
+        --sky: #38bdf8;
+        --indigo: #818cf8;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+        background:
+          radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.16), transparent 38%),
+          radial-gradient(circle at 88% 28%, rgba(45, 212, 191, 0.14), transparent 40%),
+          radial-gradient(circle at 50% 85%, rgba(129, 140, 248, 0.12), transparent 45%),
+          var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+      }
+      .container {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      /* Sticky Navbar */
+      .nav-wrap {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(14px);
+        background: rgba(7, 13, 25, 0.82);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 0;
+        gap: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        font-size: 22px;
+        font-weight: 900;
+      }
+      .badge {
+        font-size: 12px;
+        font-weight: 800;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: rgba(45, 212, 191, 0.14);
+        border: 1px solid rgba(45, 212, 191, 0.42);
+        color: var(--accent);
+      }
+      nav {
+        display: flex;
+        gap: 22px;
+        font-size: 14.5px;
+        font-weight: 600;
+      }
+      nav a {
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.15s;
+      }
+      nav a:hover {
+        color: var(--text);
+      }
+      .nav-cta {
+        padding: 8px 18px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #14b8a6, #0284c7);
+        color: #fff;
+        font-weight: 700;
+        font-size: 14px;
+        text-decoration: none;
+      }
+      /* Hero */
+      .hero {
+        text-align: center;
+        padding: 68px 0 48px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 16px;
+        border-radius: 999px;
+        background: rgba(56, 189, 248, 0.12);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        color: var(--sky);
+        font-size: 13.5px;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+      h1 {
+        font-size: clamp(36px, 5.2vw, 62px);
+        font-weight: 900;
+        line-height: 1.1;
+        letter-spacing: -0.6px;
+      }
+      .grad {
+        background: linear-gradient(90deg, #2dd4bf, #38bdf8, #818cf8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .subtitle {
+        max-width: 720px;
+        margin: 18px auto 0;
+        font-size: 19px;
+        color: var(--muted);
+      }
+      .download-box {
+        margin: 34px auto 0;
+        max-width: 680px;
+        background: var(--bg-elevated);
+        border: 1.5px solid var(--border);
+        border-radius: 22px;
+        padding: 24px 28px;
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      }
+      .cta-row {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 28px;
+        border-radius: 13px;
+        background: linear-gradient(135deg, #14b8a6, #0284c7);
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 17px;
+        text-decoration: none;
+        box-shadow: 0 14px 36px rgba(20, 184, 166, 0.32);
+        transition: transform 0.16s, box-shadow 0.16s;
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 44px rgba(20, 184, 166, 0.45);
+      }
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 22px;
+        border-radius: 13px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: var(--text);
+        font-weight: 700;
+        font-size: 16px;
+        text-decoration: none;
+      }
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.11);
+      }
+      .sys-meta {
+        margin-top: 14px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .video-wrap {
+        margin: 46px auto 0;
+        max-width: 980px;
+        border-radius: 22px;
+        overflow: hidden;
+        border: 1.5px solid var(--border);
+        box-shadow: 0 32px 90px rgba(0, 0, 0, 0.68);
+        background: #060b14;
+      }
+      .video-wrap video {
+        width: 100%;
+        display: block;
+      }
+      /* Section headings */
+      .section {
+        padding: 72px 0;
+      }
+      .section-head {
+        text-align: center;
+        max-width: 720px;
+        margin: 0 auto 44px;
+      }
+      .section-head h2 {
+        font-size: clamp(28px, 3.6vw, 42px);
+        font-weight: 900;
+        margin-bottom: 10px;
+      }
+      .section-head p {
+        color: var(--muted);
+        font-size: 17px;
+      }
+      /* Edge-style Pillar Grid */
+      .pillars {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+        gap: 20px;
+      }
+      .pillar-card {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .pillar-tag {
+        align-self: flex-start;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 4px 11px;
+        border-radius: 999px;
+        background: rgba(45, 212, 191, 0.14);
+        color: var(--accent);
+      }
+      .pillar-card h3 {
+        font-size: 22px;
+        font-weight: 800;
+      }
+      .pillar-card p {
+        font-size: 15.5px;
+        color: var(--muted);
+      }
+      .pillar-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        margin-top: 4px;
+        font-size: 14.5px;
+        color: #cbd5e1;
+      }
+      .pillar-list li::before {
+        content: '✓ ';
+        color: var(--accent);
+        font-weight: 900;
+      }
+      /* Comparison Table */
+      .compare-wrap {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        overflow: hidden;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: right;
+      }
+      th, td {
+        padding: 16px 22px;
+        border-bottom: 1px solid var(--border-subtle);
+        font-size: 15.5px;
+      }
+      th {
+        background: rgba(255, 255, 255, 0.03);
+        font-weight: 800;
+        font-size: 16px;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      .yes {
+        color: var(--accent);
+        font-weight: 800;
+      }
+      .no {
+        color: #64748b;
+      }
+      /* FAQ */
+      .faq-list {
+        max-width: 820px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      details {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+        border-radius: 14px;
+        padding: 16px 20px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 16.5px;
+      }
+      details p {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      /* Bottom CTA */
+      .bottom-cta {
+        text-align: center;
+        background: linear-gradient(135deg, rgba(20, 184, 166, 0.14), rgba(2, 132, 199, 0.14));
+        border: 1px solid var(--border);
+        border-radius: 26px;
+        padding: 48px 28px;
+        margin-bottom: 56px;
+      }
+      footer {
+        border-top: 1px solid var(--border-subtle);
+        padding: 28px 0 42px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      @media (max-width: 720px) {
+        nav { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="nav-wrap">
+      <div class="container">
+        <header>
+          <div class="brand">
+            <img src="./assets/logo.png" alt="Mabat Logo" width="34" height="34" style="border-radius: 8px; display: block;" />
+            <span>Mabat</span>
+            <span class="badge">v1.7.1</span>
+          </div>
+          <nav>
+            <a href="#features">יכולות מרכזיות</a>
+            <a href="#ai">בינה מלאכותית</a>
+            <a href="#privacy">פרטיות</a>
+            <a href="#compare">השוואה</a>
+            <a href="#faq">שאלות נפוצות</a>
+          </nav>
+          <a class="nav-cta" href="#download">הורדה חינם</a>
+        </header>
+      </div>
+    </div>
+
+    <div class="container">
+      <section class="hero" id="download">
+        <div class="eyebrow">חדש בגרסה 1.7.1 • עברית מלאה מהיסוד • Windows 10 / 11</div>
+        <h1>
+          הדפדפן העברי החכם.
+          <br />
+          <span class="grad">מהיר יותר, פרטי יותר, ובנוי בשבילך.</span>
+        </h1>
+        <p class="subtitle">
+          Mabat משלב מנוע Chromium מהיר עם תמיכת עברית־RTL מתקדמת, בינה מלאכותית מובנית,
+          חיסכון אגרסיבי בזיכרון (RAM), הגנה מפרסומות ועוקבים ותאימות לתוספי Chrome.
+        </p>
+
+        <div class="download-box">
+          <div class="cta-row">
+            <a class="btn-primary" href="https://github.com/natan-webs/mabat-browser/releases/download/v1.7.1/Mabat-Setup-1.7.1.exe">
+              ⬇ הורדה ל־Windows (מתקין v1.7.1)
+            </a>
+            <a class="btn-secondary" href="https://github.com/natan-webs/mabat-browser/releases/download/v1.7.1/Mabat-Portable-1.7.1.exe">
+              גרסה ניידת (Portable)
+            </a>
+          </div>
+          <div class="sys-meta">
+            מתאים ל־Windows 10 ו־Windows 11 (64-bit) • כולל עדכונים אוטומטיים • תומך ב־WhatsApp Web, YouTube ו־Chrome Extensions
+          </div>
+        </div>
+
+        <div class="video-wrap" id="demo">
+          <video controls preload="metadata">
+            <source src="./assets/Mabat-Demo.mp4" type="video/mp4" />
+            הדפדפן שלך אינו תומך בניגון וידאו HTML5.
+          </video>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="section-head">
+          <h2>כל מה שצריך בדפדפן מודרני — <span class="grad">בעברית טבעית</span></h2>
+          <p>במקום להתאים דפדפן אמריקאי לעברית, Mabat תוכנן מראש עבור גולשים דוברי עברית, עבודה מרובת לשוניות ושמירה על ביצועי המחשב.</p>
+        </div>
+
+        <div class="pillars">
+          <div class="pillar-card" id="ai">
+            <span class="pillar-tag">בינה מלאכותית (AI)</span>
+            <h3>עוזר Mabat AI בסרגל הצד</h3>
+            <p>קבל תשובות וסיכומים מיידיים על כל אתר, מאמר או מסמך פתוח — בלי לצאת מהלשונית.</p>
+            <ul class="pillar-list">
+              <li>סיכום מאמרים וכתבות בעברית תוך שניות</li>
+              <li>תמיכה בחיבור מפתח Gemini או OpenAI משלך</li>
+              <li>שליחת טקסט מסומן ישירות ל־AI בלחיצה ימנית</li>
+            </ul>
+          </div>
+
+          <div class="pillar-card">
+            <span class="pillar-tag">ביצועים ו־RAM</span>
+            <h3>חיסכון אגרסיבי בזיכרון</h3>
+            <p>פתיחת 20+ לשוניות בלי שהמחשב יקרטע. מנוע ניהול הזיכרון של Mabat מרדים לשוניות רקע חכם.</p>
+            <ul class="pillar-list">
+              <li>הרדמה אוטומטית של לשוניות רקע (עד 3 ערות)</li>
+              <li>פינוי RAM וניקוי מטמון מיידי בלחיצה אחת</li>
+              <li>שחזור סשן מדויק בפתיחה מחדש (קבוצות וסביבות)</li>
+            </ul>
+          </div>
+
+          <div class="pillar-card">
+            <span class="pillar-tag">מנוע עברית חכמה</span>
+            <h3>סוף לטקסט הפוך ובלגן RTL</h3>
+            <p>כלים ייעודיים שמתקנים בעיות כיווניות באתרים בינלאומיים, AI, וטפסים מעורבים עברית־אנגלית.</p>
+            <ul class="pillar-list">
+              <li>תיקון BiDi אוטומטי לפסקאות וטפסים</li>
+              <li>היפוך כיוון דף מלא (RTL ⇄ LTR) בקליק</li>
+              <li>בועת תרגום מיידית בסימון טקסט או תרגום דף שלם</li>
+            </ul>
+          </div>
+
+          <div class="pillar-card" id="privacy">
+            <span class="pillar-tag">פרטיות ואבטחה</span>
+            <h3>מגן Mabat מובנה</h3>
+            <p>גלישה נקייה ובטוחה כברירת מחדל — בלי מעקב פרסומי ובלי באנרי עוגיות מציקים.</p>
+            <ul class="pillar-list">
+              <li>חסימת פרסומות, עוקבים ובאנרי עוגיות אוטומטית</li>
+              <li>דילוג חכם על פרסומות ב־YouTube בלי קריסות נגן</li>
+              <li>ניקוי פרמטרי מעקב מקישורים ושדרוג ל־HTTPS</li>
+            </ul>
+          </div>
+
+          <div class="pillar-card">
+            <span class="pillar-tag">פרודוקטיביות</span>
+            <h3>סביבות עבודה ומסך מפוצל</h3>
+            <p>הפרד בין גלישה אישית, משפחה, עבודה ופיתוח מתוך אייקון אחד ליד הלוגו.</p>
+            <ul class="pillar-list">
+              <li>שמירת סביבות עבודה נפרדות עם הרדמה אוטומטית</li>
+              <li>תצוגת מסך מפוצל (Split View) לשני אתרים במקביל</li>
+              <li>חיפוש מהיר בכל הלשוניות הפתוחות (Ctrl+Shift+A)</li>
+            </ul>
+          </div>
+
+          <div class="pillar-card">
+            <span class="pillar-tag">תוספי Chrome</span>
+            <h3>חנות תוספים ו־Chrome Web Store</h3>
+            <p>קח איתך את הכלים שאתה מכיר, עם ניהול הרשאות נוח ישירות מסרגל הכלים.</p>
+            <ul class="pillar-list">
+              <li>חנות תוספים מובנית להתקנה בקליק אחד</li>
+              <li>טעינת תוספי Chrome ושמירתם בין הפעלות</li>
+              <li>שליטה בהרשאות ונעיצה לסרגל הכלים</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="compare">
+        <div class="section-head">
+          <h2>למה לגלוש ב־<span class="grad">Mabat</span>?</h2>
+          <p>השוואה מהירה מול דפדפנים גנריים</p>
+        </div>
+
+        <div class="compare-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>יכולת</th>
+                <th>Mabat v1.7.0</th>
+                <th>דפדפן רגיל</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>מנוע עברית חכמה (תיקון BiDi, היפוך RTL, בועת תרגום)</td>
+                <td class="yes">✓ מובנה מהיסוד</td>
+                <td class="no">✗ תוספים חיצוניים בלבד</td>
+              </tr>
+              <tr>
+                <td>חיסכון RAM אגרסיבי (הגבלת לשוניות רקע + ניקוי תקופתי)</td>
+                <td class="yes">✓ מובנה אוטומטית</td>
+                <td class="no">△ חלקי / צורך זיכרון גבוה</td>
+              </tr>
+              <tr>
+                <td>מגן פרטיות + דילוג חכם ב־YouTube + חוסם עוגיות</td>
+                <td class="yes">✓ מופעל מראש</td>
+                <td class="no">✗ כבוי כברירת מחדל</td>
+              </tr>
+              <tr>
+                <td>סביבות עבודה מופרדות (אישי / משפחה / עבודה / פיתוח)</td>
+                <td class="yes">✓ בקליק ליד הלוגו</td>
+                <td class="no">△ פרופילים מסורבלים</td>
+              </tr>
+              <tr>
+                <td>איסוף נתונים מסחרי וטלמטריה של ענקיות טכנולוגיה</td>
+                <td class="yes">✓ ללא מעקב מסחרי</td>
+                <td class="no">✗ מעקב וסינכרון ענן כפוי</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="section-head">
+          <h2>שאלות נפוצות</h2>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>האם אתרים כמו WhatsApp Web ו־YouTube עובדים כרגיל?</summary>
+            <p>כן. Mabat משתמש במנוע Chromium עדכני ומזדהה כ־Chrome מודרני, כך ש־WhatsApp Web, YouTube, Gmail, מערכות ממשלתיות ובנקים עובדים חלק לחלוטין.</p>
+          </details>
+          <details>
+            <summary>איך מתבצע החיסכון בזיכרון (RAM)?</summary>
+            <p>לשוניות רקע שאינן בשימוש מורדמות אוטומטית (ומפנות לגמרי את תהליך הרינדור מהזיכרון) ונטענות מחדש בשנייה שתחזור אליהן, יחד עם ניקוי מטמון תקופתי.</p>
+          </details>
+          <details>
+            <summary>האם אפשר לייבא סימניות והיסטוריה מ־Chrome, Edge או Brave?</summary>
+            <p>כן. תחת הגדרות ← מערכת, שפות והורדות ניתן לייבא סימניות ולשוניות פתוחות בלחיצה אחת.</p>
+          </details>
+          <details>
+            <summary>איך מקבלים עדכונים לגרסאות הבאות?</summary>
+            <p>לדפדפן מנגנון עדכון אוטומטי מובנה (`Mabat Auto-Update`) שבודק גרסאות חדשות ברקע וניתן גם לבדוק ידנית דרך עמוד ההגדרות.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="bottom-cta">
+        <h2 style="font-size: 34px; font-weight: 900; margin-bottom: 10px;">מוכנים לנסות את Mabat?</h2>
+        <p style="color: var(--muted); font-size: 17px; margin-bottom: 24px;">הורידו את גרסה 1.7.1 בחינם ותיהנו מחוויית גלישה מהירה ונקייה בעברית.</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://github.com/natan-webs/mabat-browser/releases/download/v1.7.1/Mabat-Setup-1.7.1.exe">
+            ⬇ הורדת מתקין Windows (v1.7.1)
+          </a>
+          <a class="btn-secondary" href="https://github.com/natan-webs/mabat-browser/releases/download/v1.7.1/Mabat-Portable-1.7.1.exe">
+            הורדת גרסה ניידת
+          </a>
+        </div>
+      </section>
+
+      <footer>
+        Mabat Browser v1.7.1 • מתאים ל־Windows 10 / 11 (64-bit) • הדפדפן העברי החכם
+      </footer>
+    </div>
+  </body>
+</html>
